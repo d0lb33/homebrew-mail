@@ -1,10 +1,11 @@
 class ExchangeMail < Formula
   desc "Outlook Hx CLI and local MCP server"
   homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.1.0/exchange-mail-0.1.0.tar.gz"
+  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.1.0-brew.1/exchange-mail-0.1.0-brew.1.tar.gz"
   version "0.1.0"
-  sha256 "3e15f39885088f5d79369f339a14eb2edf5ecbe11b40fe93fe3f19007e66c6a8"
+  sha256 "2619de653dc9edfdb3bbb682850c30d179345bd6b330870394cabc2c12ae2db1"
   license "MIT"
+  revision 1
 
   depends_on "python@3.13"
   depends_on arch: :arm64
@@ -221,6 +222,7 @@ class ExchangeMail < Formula
       Reopen the selected apps and ask to list your Outlook accounts.
 
       Already signed in? Register more apps with exchange-mail setup --agents-only.
+      Change access for a mailbox at any time with exchange-mail permissions.
       For manual configuration, run exchange-mail-mcp --print-config.
       Check for releases with exchange-mail check-update.
     EOS
@@ -229,6 +231,7 @@ class ExchangeMail < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/exchange-mail --version")
     assert_match version.to_s, shell_output("#{bin}/exchange-mail-mcp --version")
+    assert_match "mailbox", shell_output("#{bin}/exchange-mail permissions --help")
     system libexec/"bin/python", "-I", "-c", "import hx_live, sqlcipher3"
   end
 end
