@@ -1,11 +1,10 @@
 class ExchangeMail < Formula
   desc "Outlook Hx CLI and local MCP server"
   homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.1.0-brew.1/exchange-mail-0.1.0-brew.1.tar.gz"
-  version "0.1.0"
-  sha256 "2619de653dc9edfdb3bbb682850c30d179345bd6b330870394cabc2c12ae2db1"
+  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.2.0/exchange-mail-0.2.0.tar.gz"
+  version "0.2.0"
+  sha256 "6b3c1d6bc31c551672ec542eaf2b2497e01bb47c06fada7c0d7ba434d096a302"
   license "MIT"
-  revision 1
 
   depends_on "python@3.13"
   depends_on arch: :arm64
@@ -223,6 +222,8 @@ class ExchangeMail < Formula
 
       Already signed in? Register more apps with exchange-mail setup --agents-only.
       Change access for a mailbox at any time with exchange-mail permissions.
+      To choose background sync and history for a mailbox, run exchange-mail sync-settings.
+      Choose on demand in sync-settings before uninstalling to remove login jobs.
       For manual configuration, run exchange-mail-mcp --print-config.
       Check for releases with exchange-mail check-update.
     EOS
@@ -232,6 +233,7 @@ class ExchangeMail < Formula
     assert_match version.to_s, shell_output("#{bin}/exchange-mail --version")
     assert_match version.to_s, shell_output("#{bin}/exchange-mail-mcp --version")
     assert_match "mailbox", shell_output("#{bin}/exchange-mail permissions --help")
-    system libexec/"bin/python", "-I", "-c", "import hx_live, sqlcipher3"
+    assert_match "mailbox", shell_output("#{bin}/exchange-mail sync-settings --help")
+    system libexec/"bin/python", "-I", "-c", "import hx_live, sqlcipher3, exchange_mail.background"
   end
 end

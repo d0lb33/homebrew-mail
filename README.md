@@ -29,6 +29,15 @@ Changes apply to that mailbox across all connected multi-account apps
 on the next request. No restart or new sign-in is needed. Ask the agent
 to list accounts to verify. Each send still requires separate confirmation.
 
+## Background sync
+
+Use `exchange-mail sync-settings` or ask your agent to manage sync for a
+mailbox. Choose on demand, background Inbox or additional folders. Review
+the history range and optional encrypted attachment caching in Terminal.
+Each enabled mailbox has one shared macOS login job. Ask your agent to
+check sync status or refresh the Inbox now. Before uninstalling, choose
+on demand for each enabled mailbox to remove the login jobs.
+
 ## Updates
 
 ```sh
