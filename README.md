@@ -8,12 +8,17 @@ want to connect, review the [formula](Formula/exchange-mail.rb), then run
 brew tap d0lb33/mail
 brew trust --formula d0lb33/mail/exchange-mail
 brew install d0lb33/mail/exchange-mail
-exchange-mail setup --agents-only
+exchange-mail setup
 ```
 
 Skip the trust command on versions of Homebrew that do not support it.
-Reopen Claude Desktop, Claude Code or Codex and ask it to add your work
-account. Complete sign-in and approve access in Terminal.
+Complete Microsoft sign-in from Terminal before opening an agent.
+Then choose your apps and permissions. You can name your mailbox during
+setup. Reopen Claude Desktop, Claude Code or Codex and ask it to list
+your Outlook accounts.
+
+If you already signed in, use `exchange-mail setup --agents-only` to
+register more apps without repeating sign-in.
 
 ## Updates
 
