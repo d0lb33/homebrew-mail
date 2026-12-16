@@ -1,9 +1,9 @@
 class ExchangeMail < Formula
   desc "Outlook Hx CLI and local MCP server"
   homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.6.1/exchange-mail-0.6.1.tar.gz"
-  version "0.6.1"
-  sha256 "b524dc2a8fd1bfb02f8aabab7c2789e49460b5dd7d0174a84f4235364f3527c3"
+  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.6.2/exchange-mail-0.6.2.tar.gz"
+  version "0.6.2"
+  sha256 "6697bd00d852248452305907265bd97189993a4b267b71f1db28f1414853115c"
   license "MIT"
 
   depends_on "python@3.13"
@@ -238,7 +238,7 @@ class ExchangeMail < Formula
       Check for releases with exchange-mail check-update.
       Upgrading from before 0.6? Reconnect Outlook in each host once.
       The shared MCP service starts automatically. Check it with exchange-mail doctor.
-      After upgrading, reload each enabled automatic sync job with exchange-mail daemon restart.
+      Running automatic sync jobs reload on upgrade. Check versions with exchange-mail doctor.
       Run exchange-mail service stop before uninstalling.
     EOS
   end

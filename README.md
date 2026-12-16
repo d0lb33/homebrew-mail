@@ -44,9 +44,12 @@ on demand for each enabled mailbox to remove the login jobs.
 brew update && brew upgrade d0lb33/mail/exchange-mail
 ```
 
-Reconnect clients once when upgrading from before 0.6. The shared MCP
-worker reloads compatible upgrades automatically. For each mailbox with
-automatic background sync enabled, reload its separate login job with
-`exchange-mail daemon restart` or `exchange-mail --account NAME daemon restart`
-for a named account. Check `exchange-mail doctor` and `exchange-mail daemon status`
-to verify the running versions and sync health.
+The shared MCP service and running automatic sync jobs reload compatible
+upgrades automatically. Use `exchange-mail doctor` to check both versions.
+Stopped jobs and on-demand profiles stay idle.
+
+On the first upgrade from 0.6.0 or 0.6.1 the updated MCP service reloads
+older running sync jobs at startup. If MCP was off, open your MCP client or
+run `exchange-mail daemon restart` once for an existing automatic job.
+For named mailboxes use `exchange-mail --account NAME daemon restart`.
+Reconnect clients once if upgrading from before 0.6.
