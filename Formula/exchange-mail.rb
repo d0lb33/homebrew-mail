@@ -1,9 +1,9 @@
 class ExchangeMail < Formula
   desc "Outlook Hx CLI and local MCP server"
   homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.4.0/exchange-mail-0.4.0.tar.gz"
-  version "0.4.0"
-  sha256 "2ea8055b8997e144fcea03c895300a974adcaa184d466b19dcf2ba5916fe273a"
+  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.5.0/exchange-mail-0.5.0.tar.gz"
+  version "0.5.0"
+  sha256 "846f831bbda41115ce78c558a4430137ee4ca918526db55bc1eb3e9147be4383"
   license "MIT"
 
   depends_on "python@3.13"
@@ -100,9 +100,19 @@ class ExchangeMail < Formula
     sha256 "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
   end
 
+  resource "markdown-it-py" do
+    url "https://files.pythonhosted.org/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl", using: :nounzip
+    sha256 "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad"
+  end
+
   resource "mcp" do
     url "https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl", using: :nounzip
     sha256 "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0"
+  end
+
+  resource "mdurl" do
+    url "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", using: :nounzip
+    sha256 "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
   end
 
   resource "msal" do
@@ -235,5 +245,6 @@ class ExchangeMail < Formula
     assert_match "mailbox", shell_output("#{bin}/exchange-mail permissions --help")
     assert_match "mailbox", shell_output("#{bin}/exchange-mail sync-settings --help")
     system libexec/"bin/python", "-I", "-c", "import hx_live, sqlcipher3, exchange_mail.background"
+    system libexec/"bin/python", "-I", "-c", "from exchange_mail import markdown_body; assert '<strong>Test</strong>' in markdown_body.render('**Test**')"
   end
 end
