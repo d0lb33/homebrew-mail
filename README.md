@@ -44,5 +44,9 @@ on demand for each enabled mailbox to remove the login jobs.
 brew update && brew upgrade d0lb33/mail/exchange-mail
 ```
 
-Restart the connected apps after upgrading. Use `brew list --versions exchange-mail`
-to verify the installed version.
+Reconnect clients once when upgrading from before 0.6. The shared MCP
+worker reloads compatible upgrades automatically. For each mailbox with
+automatic background sync enabled, reload its separate login job with
+`exchange-mail daemon restart` or `exchange-mail --account NAME daemon restart`
+for a named account. Check `exchange-mail doctor` and `exchange-mail daemon status`
+to verify the running versions and sync health.
