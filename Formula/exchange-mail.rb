@@ -1,9 +1,9 @@
 class ExchangeMail < Formula
   desc "Outlook Hx CLI and local MCP server"
   homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.5.0/exchange-mail-0.5.0.tar.gz"
-  version "0.5.0"
-  sha256 "846f831bbda41115ce78c558a4430137ee4ca918526db55bc1eb3e9147be4383"
+  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.5.1/exchange-mail-0.5.1.tar.gz"
+  version "0.5.1"
+  sha256 "8ccdca7a8ed81457b06dcd7b6cc34899a8ae32e3803c02efd4a36c254eb73ef3"
   license "MIT"
 
   depends_on "python@3.13"
