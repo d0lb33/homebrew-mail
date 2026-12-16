@@ -1,9 +1,9 @@
 class ExchangeMail < Formula
   desc "Outlook Hx CLI and local MCP server"
   homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.5.1/exchange-mail-0.5.1.tar.gz"
-  version "0.5.1"
-  sha256 "8ccdca7a8ed81457b06dcd7b6cc34899a8ae32e3803c02efd4a36c254eb73ef3"
+  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v0.6.0/exchange-mail-0.6.0.tar.gz"
+  version "0.6.0"
+  sha256 "4367262cbe001cee3e8df9177cf6f5ac284cbd91af1c6094477797557e8556b3"
   license "MIT"
 
   depends_on "python@3.13"
@@ -236,12 +236,16 @@ class ExchangeMail < Formula
       Choose on demand in sync-settings before uninstalling to remove login jobs.
       For manual configuration, run exchange-mail-mcp --print-config.
       Check for releases with exchange-mail check-update.
+      Upgrading from before 0.6? Reconnect Outlook in each host once.
+      The shared MCP service starts automatically. Check it with exchange-mail doctor.
+      Run exchange-mail service stop before uninstalling.
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/exchange-mail --version")
     assert_match version.to_s, shell_output("#{bin}/exchange-mail-mcp --version")
+    assert_match "service", shell_output("#{bin}/exchange-mail service --help")
     assert_match "mailbox", shell_output("#{bin}/exchange-mail permissions --help")
     assert_match "mailbox", shell_output("#{bin}/exchange-mail sync-settings --help")
     system libexec/"bin/python", "-I", "-c", "import hx_live, sqlcipher3, exchange_mail.background"
