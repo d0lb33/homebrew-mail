@@ -1,6 +1,6 @@
 cask "exchange-mail-app" do
-  version "1.0.1"
-  sha256 "30d29da3b9f1d4f1e2398f16ae960cf2bde3556f47cab3180ffd5f4a5cbae8a4"
+  version "1.0.2"
+  sha256 "3efc38af873d56a89b538c2f4b71c59e0210cdbba2d29570eb9655d583f90032"
 
   url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v#{version}/ExchangeMail-#{version}-arm64.zip"
   name "Exchange Mail"
