@@ -1,6 +1,6 @@
 cask "exchange-mail-beta" do
-  version "1.0.0,4"
-  sha256 "4662cadb2d9af2b0e5af838980813756101a22c23afe5294243886579088342d"
+  version "1.0.0,5"
+  sha256 "2c08931d070c361245769a8f7c8347c292c5703808d7cdeeba984ba4e98f1cc1"
 
   url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v#{version.csv.join("b")}/ExchangeMail-#{version.csv.join("b")}-arm64.zip"
   name "Exchange Mail Beta"
