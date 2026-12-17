@@ -1,14 +1,14 @@
 cask "exchange-mail-app" do
-  version "1.0.3"
-  sha256 "8c78a0aa463045975fd6ea125dd56807ea57ca5f15da7bca0f1dfe067ce0a3dd"
+  version "1.1.0"
+  sha256 "139283cc72bc123d94299e54d87d97838ab1750dac75f797d6e2e42a1de1ce0e"
 
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v#{version}/ExchangeMail-#{version}-arm64.zip"
-  name "Exchange Mail"
-  desc "Menu bar app for Outlook mail, background sync and MCP approvals"
-  homepage "https://github.com/d0lb33/exchange-mail-mcp/"
+  url "https://github.com/d0lb33/Baton/releases/download/v#{version}/ExchangeMail-#{version}-arm64.zip"
+  name "Baton"
+  desc "Menu bar app for Outlook, Gmail, Yahoo Mail and MCP approvals"
+  homepage "https://github.com/d0lb33/Baton/"
 
   livecheck do
-    url "https://github.com/d0lb33/exchange-mail-mcp/releases/latest/download/manifest.json"
+    url "https://github.com/d0lb33/Baton/releases/latest/download/manifest.json"
     strategy :json do |json|
       next if json.dig("payload", "channel") != "macos-arm64-stable"
 
@@ -23,7 +23,7 @@ cask "exchange-mail-app" do
   app "Exchange Mail.app"
 
   caveats <<~EOS
-    Open Exchange Mail from Applications to finish setup.
+    Open Baton from Applications to finish setup. The bundle remains Exchange Mail.app.
     Existing CLI users can keep their accounts and review Upgrade from Homebrew.
     General & updates defaults to Stable. Choose Beta there to try previews.
   EOS

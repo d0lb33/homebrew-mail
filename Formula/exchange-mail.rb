@@ -1,9 +1,9 @@
 class ExchangeMail < Formula
-  desc "Outlook Hx CLI and local MCP server"
-  homepage "https://github.com/d0lb33/exchange-mail-mcp"
-  url "https://github.com/d0lb33/exchange-mail-mcp/releases/download/v1.0.3/exchange-mail-1.0.3.tar.gz"
-  version "1.0.3"
-  sha256 "a39850fa2bae5de685e608faf251cc1987ac73fab50417ba79d3843a1c4ced01"
+  desc "Baton CLI and MCP server for Outlook, Gmail and Yahoo Mail"
+  homepage "https://github.com/d0lb33/Baton"
+  url "https://github.com/d0lb33/Baton/releases/download/v1.1.0/exchange-mail-1.1.0.tar.gz"
+  version "1.1.0"
+  sha256 "b34a57b782faecb983aa0e861a4bab5263b3841305c41d8fae508594820630c8"
   license "MIT"
 
   depends_on "python@3.13"
@@ -217,38 +217,40 @@ class ExchangeMail < Formula
     end
     system libexec/"bin/python", "-m", "pip", "install", "--no-index", "--no-deps", *Dir["*.whl"]
     system libexec/"bin/python", "-m", "pip", "check"
-    bin.install_symlink libexec/"bin/exchange-mail", libexec/"bin/exchange-mail-mcp"
-    (libexec/"homebrew-install").write (opt_bin/"exchange-mail-mcp").to_s
+    bin.install_symlink libexec/"bin/baton", libexec/"bin/baton-mcp", libexec/"bin/exchange-mail"
+    # Preserve existing 1.0 host registrations across upgrades.
+    bin.install_symlink libexec/"bin/baton-mcp" => "#{name}-mcp"
+    (libexec/"homebrew-install").write (opt_bin/"baton-mcp").to_s
   end
 
   def caveats
     <<~EOS
       Quit the apps you want to connect, then run this in Terminal
-        exchange-mail setup
+        baton setup
 
-      Sign in to Microsoft first. Then choose Claude Desktop, Claude Code
+      For Outlook, sign in to Microsoft and choose Claude Desktop, Claude Code
       or Codex, set permissions and optionally name your mailbox.
-      Reopen the selected apps and ask to list your Outlook accounts.
+      For Gmail or Yahoo, see the account setup guide on the Baton homepage.
 
-      Already signed in? Register more apps with exchange-mail setup --agents-only.
-      Change access for a mailbox at any time with exchange-mail permissions.
-      To choose background sync and history for a mailbox, run exchange-mail sync-settings.
+      Already signed in? Register more apps with baton setup --agents-only.
+      Change access for a mailbox at any time with baton permissions.
+      To choose background sync and history for a mailbox, run baton sync-settings.
       Choose on demand in sync-settings before uninstalling to remove login jobs.
-      For manual configuration, run exchange-mail-mcp --print-config.
-      Check for releases with exchange-mail check-update.
+      For manual configuration, run baton-mcp --print-config.
+      Check for releases with baton check-update.
       Upgrading from before 0.6? Reconnect Outlook in each host once.
-      The shared MCP service starts automatically. Check it with exchange-mail doctor.
-      Running automatic sync jobs reload on upgrade. Check versions with exchange-mail doctor.
-      Run exchange-mail service stop before uninstalling.
+      The shared MCP service starts automatically. Check it with baton doctor.
+      Running automatic sync jobs reload on upgrade. Check versions with baton doctor.
+      Run baton service stop before uninstalling.
     EOS
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/exchange-mail --version")
-    assert_match version.to_s, shell_output("#{bin}/exchange-mail-mcp --version")
-    assert_match "service", shell_output("#{bin}/exchange-mail service --help")
-    assert_match "mailbox", shell_output("#{bin}/exchange-mail permissions --help")
-    assert_match "mailbox", shell_output("#{bin}/exchange-mail sync-settings --help")
+    assert_match version.to_s, shell_output("#{bin}/baton --version")
+    assert_match version.to_s, shell_output("#{bin}/baton-mcp --version")
+    assert_match "service", shell_output("#{bin}/baton service --help")
+    assert_match "mailbox", shell_output("#{bin}/baton permissions --help")
+    assert_match "mailbox", shell_output("#{bin}/baton sync-settings --help")
     system libexec/"bin/python", "-I", "-c", "import hx_live, sqlcipher3, exchange_mail.background"
     system libexec/"bin/python", "-I", "-c", "from exchange_mail import markdown_body; assert '<strong>Test</strong>' in markdown_body.render('**Test**')"
   end
