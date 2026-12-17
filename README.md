@@ -29,6 +29,32 @@ Changes apply to that mailbox across all connected multi-account apps
 on the next request. No restart or new sign-in is needed. Ask the agent
 to list accounts to verify. Each send still requires separate confirmation.
 
+## Optional Mac menu bar beta
+
+The signed, notarized app is available separately for Apple silicon and macOS 14 or later.
+
+```sh
+brew install --cask d0lb33/mail/exchange-mail-beta
+open -a "Exchange Mail Beta"
+```
+
+Review the [cask](Casks/exchange-mail-beta.rb) if Homebrew prompts for trust.
+Already using the CLI? Keep it installed. Quit the AI apps you want to move,
+review **Upgrade from Homebrew** and choose **Upgrade selected**. Reopen
+those apps once. The existing `outlook` connection keeps its name and
+permissions. Background sync keeps its folders and history. [Migration guide](https://github.com/d0lb33/exchange-mail-mcp/blob/desktop-beta-1.0/native/README.md#upgrade-from-homebrew)
+
+Enable automatic beta updates during setup or in **General & updates**.
+The running app checks daily when idle. If you prefer a manual cask
+upgrade, quit the app first and run the following command.
+
+```sh
+brew update && brew upgrade --cask --greedy-auto-updates d0lb33/mail/exchange-mail-beta
+```
+
+If you installed the disk image directly, use its in-app updater.
+The stable formula below stays on its own release channel.
+
 ## Background sync
 
 Use `exchange-mail sync-settings` or ask your agent to manage sync for a
@@ -38,7 +64,7 @@ Each enabled mailbox has one shared macOS login job. Ask your agent to
 check sync status or refresh the Inbox now. Before uninstalling, choose
 on demand for each enabled mailbox to remove the login jobs.
 
-## Updates
+## Stable CLI updates
 
 ```sh
 brew update && brew upgrade d0lb33/mail/exchange-mail
