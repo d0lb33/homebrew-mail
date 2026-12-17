@@ -1,9 +1,9 @@
 class ExchangeMail < Formula
   desc "Baton CLI and MCP server for Outlook, Gmail and Yahoo Mail"
   homepage "https://github.com/d0lb33/Baton"
-  url "https://github.com/d0lb33/Baton/releases/download/v1.1.0/exchange-mail-1.1.0.tar.gz"
-  version "1.1.0"
-  sha256 "b34a57b782faecb983aa0e861a4bab5263b3841305c41d8fae508594820630c8"
+  url "https://github.com/d0lb33/Baton/releases/download/v1.1.1/exchange-mail-1.1.1.tar.gz"
+  version "1.1.1"
+  sha256 "5db889bb88e8e45496f81d49321709dd0d7a256379ffe38bfec3c9a5a458588a"
   license "MIT"
 
   depends_on "python@3.13"

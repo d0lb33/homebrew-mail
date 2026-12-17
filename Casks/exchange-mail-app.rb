@@ -1,6 +1,6 @@
 cask "exchange-mail-app" do
-  version "1.1.0"
-  sha256 "139283cc72bc123d94299e54d87d97838ab1750dac75f797d6e2e42a1de1ce0e"
+  version "1.1.1"
+  sha256 "ddb49e7a1b4a721a7c8047de02c52b428679e935d0d68ce7e5e95c5e45479cec"
 
   url "https://github.com/d0lb33/Baton/releases/download/v#{version}/ExchangeMail-#{version}-arm64.zip"
   name "Baton"
